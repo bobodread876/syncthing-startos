@@ -12,9 +12,15 @@
 ## Pair your first device
 
 1. Run **Initial Login** under **Actions & Config**. Open the **Syncthing** web interface and sign in with the displayed username and password. If you change the password in Syncthing, use the new one.
-2. Open **Actions → Show ID** in Syncthing. Add this ID on your other device, then add that device’s ID on the server. Confirm the IDs before accepting the pairing.
+2. Open **Actions & Config → Show pairing details** in StartOS. Scan or copy the device ID on your other device, then confirm that device’s ID in Syncthing on the server. Confirm the IDs before accepting the pairing.
 3. Create a test folder on the server. Give it a folder path such as `/var/syncthing/Documents` and share it with the paired device. On that device, accept the folder and choose a local path. Only put files you want to share in these folders. Keep the server’s shared folders under `/var/syncthing/`, in their own subdirectories.
 4. Add a test file on each side. When both devices show **Up to Date**, open each file on the opposite device.
+
+## Send a file from your browser
+
+Open **Actions & Config → Send a file**. Select the folder, check the listed recipients, then choose your file and submit. The confirmation means the file was added to the server. Syncthing sends it when a paired device connects and the folder’s ignore rules allow it. If that filename already exists, rename the new file and try again.
+
+The picker shows shared, unpaused folders inside the package’s storage that support sending. It leaves out nested shares where a parent folder could send your file to additional devices. Use **Check sync status** to see folder errors and which devices are online. **Up to date on this server** describes the local folder. A sleeping laptop may still need to catch up.
 
 ## Sync on a network without internet
 

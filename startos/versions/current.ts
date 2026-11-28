@@ -1,47 +1,18 @@
-import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
-import { sdk } from '../sdk'
-import { mounts } from '../utils'
+import { VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '2.1.7:1',
+  version: '2.1.7:2',
   releaseNotes: {
     en_US:
-      'Upgrade directly from Syncthing Legacy 1.27.6:0. Back up File Browser and Syncthing first. Your device ID, pairings, web login and synced folders carry over.',
+      'Pair a device, add a file to a shared folder and check sync status from StartOS. Includes the direct update from Legacy 1.27.6:0. Back up File Browser and Syncthing before upgrading Legacy.',
     es_ES:
-      'Actualización directa desde Syncthing Legacy 1.27.6:0. Haz una copia de File Browser y Syncthing antes. Se conservan la identidad, los dispositivos, el acceso web y las carpetas.',
+      'Consulta los datos de vinculación, envía un archivo o revisa la sincronización desde StartOS. Antes de actualizar Legacy, respalda File Browser y Syncthing.',
     de_DE:
-      'Direktes Update von Syncthing Legacy 1.27.6:0. Zuerst File Browser und Syncthing sichern. Geräte-ID, Kopplungen, Web-Zugang und Ordner bleiben erhalten.',
+      'Kopplungsdaten anzeigen, Dateien senden und den Sync-Status in StartOS prüfen. Vor dem Legacy-Update File Browser und Syncthing sichern.',
     pl_PL:
-      'Bezpośrednia aktualizacja z Syncthing Legacy 1.27.6:0. Najpierw zrób kopię File Browser i Syncthing. Identyfikator, powiązania, dane logowania i foldery zostaną zachowane.',
+      'Paruj urządzenia, wysyłaj pliki i sprawdzaj stan synchronizacji w StartOS. Przed aktualizacją Legacy wykonaj kopie File Browser i Syncthing.',
     fr_FR:
-      'Mise à jour directe depuis Syncthing Legacy 1.27.6:0. Sauvegardez File Browser et Syncthing au préalable. L’identité, les appareils associés, les identifiants web et les dossiers sont conservés.',
+      'Associez un appareil, envoyez un fichier et consultez la synchronisation depuis StartOS. Sauvegardez File Browser et Syncthing avant la mise à jour de Legacy.',
   },
-  migrations: {
-    // The previous wrapper cannot read the login record for imported users.
-    down: IMPOSSIBLE,
-    other: {
-      '=1.27.6:0': {
-        up: async ({ effects }) => {
-          const source = mounts
-            .mountDependency({
-              dependencyId: 'filebrowser',
-              volumeId: 'main',
-              subpath: 'data',
-              mountpoint: '/legacy',
-              readonly: true,
-            })
-            .mountAssets({ subpath: null, mountpoint: '/scripts' })
-          await sdk.SubContainer.withTemp(
-            effects,
-            { imageId: 'migration' },
-            source,
-            'legacy-import',
-            async (sub) => {
-              await sub.execFail(['python3', '-I', '/scripts/import-legacy.py'])
-            },
-          )
-        },
-      },
-    },
-  },
+  migrations: {},
 })

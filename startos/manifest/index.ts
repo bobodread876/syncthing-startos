@@ -10,7 +10,7 @@ export const manifest = setupManifest({
   marketingUrl: 'https://syncthing.net',
   donationUrl: 'https://syncthing.net/donations/',
   description: { short, long },
-  volumes: ['config', 'folders'],
+  volumes: ['config', 'folders', 'uploads'],
   images: {
     migration: {
       source: {
