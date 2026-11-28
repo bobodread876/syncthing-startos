@@ -1,3 +1,4 @@
+import { pairing, send, status } from './sync'
 import { sdk } from '../sdk'
 import { i18n } from '../i18n'
 import { initialLogin } from '../utils'
@@ -57,4 +58,8 @@ const login = sdk.Action.withoutInput(
     }
   },
 )
-export const actions = sdk.Actions.of().addAction(login)
+export const actions = sdk.Actions.of()
+  .addAction(login)
+  .addAction(pairing)
+  .addAction(send)
+  .addAction(status)

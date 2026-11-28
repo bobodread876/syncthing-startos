@@ -36,6 +36,7 @@ Synced files live in a different volume from the device identity and index. A ba
 | Volume | Mount | Contents |
 | --- | --- | --- |
 | `folders` | `/var/syncthing` | Home directory for shared folders, their marker files, and versions kept inside them |
+| `uploads` | Action helper only | Pending uploads, excluded from backups |
 | `config` | `/config` | Syncthing configuration and index, device certificate and private key, API credentials, and initial web login |
 
 ## File Models
@@ -65,6 +66,12 @@ Before exporting the interfaces, the package initializes private configuration w
 ## Actions
 
 **Initial Login** displays the original username and masked, copyable password. It reads the saved installation credential and can be repeated while the service is running or stopped. Changing the current password in the GUI leaves the original value in this action. After a Legacy upgrade the action directs the user to their existing Legacy login.
+
+**Show pairing details** displays the public device ID as a QR code and lists the enabled LAN sync endpoints and their assigned ports.
+
+**Send a file** lists eligible folders and their paired devices. A temporary helper stages the upload privately, checks the current folder and recipients, and adds it under the original filename. Existing files are preserved. The Syncthing daemon has no access to pending uploads. Abandoned uploads older than a day are removed the next time the form opens.
+
+**Check sync status** lists each folder’s local state and each paired device’s connection state. An offline device can reconnect later. Folder errors appear with Syncthing’s message.
 
 ## Tasks
 
@@ -96,6 +103,7 @@ image: syncthing/syncthing
 architectures: [x86_64, aarch64]
 subcontainers: [syncthing]
 volumes:
+  uploads: /uploads  # temporary action helper only
   config: /config
   folders: /var/syncthing
 file_models: [config/initial-login.json]
@@ -105,7 +113,7 @@ interfaces:
   web: { type: ui, port: 8384 }
   peer: { type: p2p, port: 22000 }
   discovery: { type: p2p, port: 21027 }
-actions: [initial-login]
+actions: [initial-login, pairing-details, send-file, sync-status]
 tasks: []
 health_checks: [syncthing]
 ```
