@@ -12,6 +12,7 @@ const dict = {
   'Show the original web login for this installation.': 9,
   Username: 10,
   Password: 11,
+  'Sign in with your Syncthing Legacy username and password.': 12,
 } as const
 export type I18nKey = keyof typeof dict
 export type LangDict = Record<(typeof dict)[I18nKey], string>

@@ -20,5 +20,8 @@ export const mounts = sdk.Mounts.of()
 
 export const initialLogin = FileHelper.json(
   { base: sdk.volumes.config, subpath: 'initial-login.json' },
-  z.object({ password: z.string().min(32) }),
+  z.union([
+    z.object({ password: z.string().min(32) }),
+    z.object({ legacy: z.literal(true) }),
+  ]),
 )

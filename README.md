@@ -44,7 +44,7 @@ On installation, the package generates a random password in `config/initial-logi
 
 ## Dependencies
 
-None. A second Syncthing device is needed to exchange files. A direct connection can work without internet access.
+The one-time Legacy migration reads File Browser (Legacy) volume `main/data` through a read-only mount in a separate Python container. The running service has no File Browser mount or dependency. A second Syncthing device is needed to exchange files. A direct connection can work without internet access.
 
 ## Network Access and Interfaces
 
@@ -64,7 +64,7 @@ Before exporting the interfaces, the package initializes private configuration w
 
 ## Actions
 
-**Initial Login** displays the original username and masked, copyable password. It reads the saved installation credential and can be repeated while the service is running or stopped. Changing the current password in the GUI leaves the original value in this action.
+**Initial Login** displays the original username and masked, copyable password. It reads the saved installation credential and can be repeated while the service is running or stopped. Changing the current password in the GUI leaves the original value in this action. After a Legacy upgrade the action directs the user to their existing Legacy login.
 
 ## Tasks
 
@@ -82,7 +82,7 @@ StartOS stops the service and copies both persistent volumes in full. This prese
 
 Three choices affect installation and recovery.
 
-1. The initial release has no migration edge from the Legacy package. Its on-disk layout and conversion are unverified.
+1. The direct migration accepts Legacy `1.27.6:0`. It copies the device configuration and index from `syncthing/.config/syncthing` and copies the configured shares from File Browser into `folders/legacy/`. It stages files before activating the copy. Other Legacy versions require separate verification. See the [upgrade instructions](instructions.md#if-you-have-syncthing-legacy).
 2. Native backups cover paths inside the declared volumes. Give each share its own directory under `/var/syncthing/`. Sharing `/config` would disclose private credentials to paired devices.
 3. Local discovery depends on multicast or broadcast reaching the service. Manual LAN addresses provide a direct connection when discovery is unavailable.
 

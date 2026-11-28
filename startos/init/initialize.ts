@@ -5,6 +5,7 @@ import { initialLogin, mounts } from '../utils'
 export const initialize = sdk.setupOnInit(async (effects, kind) => {
   if (kind !== 'install') return
   const saved = await initialLogin.read().once()
+  if (saved && 'legacy' in saved) return
   const password =
     saved?.password ??
     utils.getDefaultString({ charset: 'a-z,A-Z,0-9', len: 32 })
