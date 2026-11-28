@@ -82,7 +82,7 @@ StartOS stops the service and copies both persistent volumes in full. This prese
 
 Three choices affect installation and recovery.
 
-1. The direct migration accepts Legacy `1.27.6:0`. It copies the device configuration and index from `syncthing/.config/syncthing` and copies the configured shares from File Browser into `folders/legacy/`. It stages files before activating the copy. Other Legacy versions require separate verification. See the [upgrade instructions](instructions.md#if-you-have-syncthing-legacy).
+1. The Legacy upgrade copies the device configuration and index from `syncthing/.config/syncthing` and copies the configured shares from File Browser into `folders/legacy/`. It stages files before activating the copy. See the [upgrade instructions](instructions.md#if-you-have-syncthing-legacy) for the supported Legacy version and preparation steps.
 2. Native backups cover paths inside the declared volumes. Give each share its own directory under `/var/syncthing/`. Sharing `/config` would disclose private credentials to paired devices.
 3. Local discovery depends on multicast or broadcast reaching the service. Manual LAN addresses provide a direct connection when discovery is unavailable.
 
