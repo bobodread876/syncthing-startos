@@ -13,6 +13,7 @@ export default {
     '9': 'Muestra las credenciales web iniciales.',
     '10': 'Usuario',
     '11': 'Contraseña',
+    '12': 'Inicia sesión con tu usuario y contraseña de Syncthing Legacy.',
   },
   de_DE: {
     '0': 'Weboberfläche',
@@ -27,6 +28,7 @@ export default {
     '9': 'Die ursprünglichen Web-Zugangsdaten anzeigen.',
     '10': 'Benutzername',
     '11': 'Passwort',
+    '12': 'Melde dich mit deinen Zugangsdaten für Syncthing Legacy an.',
   },
   pl_PL: {
     '0': 'Interfejs WWW',
@@ -41,6 +43,7 @@ export default {
     '9': 'Pokaż początkowe dane logowania.',
     '10': 'Nazwa użytkownika',
     '11': 'Hasło',
+    '12': 'Zaloguj się, używając danych logowania Syncthing Legacy.',
   },
   fr_FR: {
     '0': 'Interface web',
@@ -55,5 +58,6 @@ export default {
     '9': 'Affichez les identifiants web initiaux.',
     '10': 'Identifiant',
     '11': 'Mot de passe',
+    '12': 'Connectez-vous avec vos identifiants Syncthing Legacy.',
   },
 } satisfies Record<string, LangDict>

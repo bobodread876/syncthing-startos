@@ -28,4 +28,11 @@ For recovery after a deletion, pause the folder on the other devices and keep th
 
 ## If you have Syncthing Legacy
 
-This package supports fresh installs and restores of its own backups. There is no tested in-place conversion from Legacy. Keep your Legacy installation and an independent backup of its files until you have verified the new copy.
+On StartOS 0.4.x you can update **Syncthing Legacy 1.27.6:0** directly to **2.1.7:1**. Leave Legacy installed.
+
+1. Record the server’s device ID and folder list. Back up **both File Browser and Syncthing** to a separate target. Legacy keeps the synced files and private device identity in File Browser. Allow enough free space for a second copy of the folders and index.
+2. Let the folders finish syncing, then pause or disconnect the other devices. Stop editing files and stop File Browser. Leave it installed so the update can read its files.
+3. Select **Update** for Syncthing in the Atoll Marketplace. When Syncthing is ready, open the web interface with your **existing Legacy username and password**.
+4. Compare the device ID, paired devices, folders and a few files before reconnecting. Imported paths follow the old layout under `/var/syncthing/legacy/`. If a device uses a fixed LAN address, check the port on **Interfaces → Device Sync** and update the saved address if needed. You can start File Browser again. Its original copies stay where they were. Future sync writes go to Syncthing’s own folders.
+
+Each share must have its folder marker and live in its own directory in File Browser. A share containing the private device configuration, overlapping shares, synchronized file ownership, external versioning, or version history outside the share needs attention before the update. If the update reports a problem, keep the backup and original data, correct the reported layout and retry.

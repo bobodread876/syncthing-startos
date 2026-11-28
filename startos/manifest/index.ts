@@ -12,6 +12,13 @@ export const manifest = setupManifest({
   description: { short, long },
   volumes: ['config', 'folders'],
   images: {
+    migration: {
+      source: {
+        dockerTag:
+          'python:3.13-alpine@sha256:9ef1a599f863231c3d91e941389bfdc4a2d6070557243d54df1a4e57015b960e',
+      },
+      arch: ['x86_64', 'aarch64'],
+    },
     syncthing: {
       source: {
         dockerTag:

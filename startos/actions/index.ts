@@ -15,6 +15,16 @@ const login = sdk.Action.withoutInput(
   async () => {
     const saved = await initialLogin.read().once()
     if (!saved) throw new Error('Initial login unavailable.')
+    if ('legacy' in saved) {
+      return {
+        version: '1',
+        title: i18n('Initial Login'),
+        message: i18n(
+          'Sign in with your Syncthing Legacy username and password.',
+        ),
+        result: null,
+      }
+    }
     return {
       version: '1',
       title: i18n('Initial Login'),
