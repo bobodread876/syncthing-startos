@@ -1,18 +1,19 @@
-import { VersionInfo } from '@start9labs/start-sdk'
+import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '2.1.7:2',
+  version: '2.2.0:0',
   releaseNotes: {
     en_US:
-      'Pair a device, add a file to a shared folder and check sync status from StartOS. Includes the direct update from Legacy 1.27.6:0. Back up File Browser and Syncthing before upgrading Legacy.',
+      'Fixes a security issue in folder isolation between trusted devices.',
     es_ES:
-      'Consulta los datos de vinculación, envía un archivo o revisa la sincronización desde StartOS. Antes de actualizar Legacy, respalda File Browser y Syncthing.',
+      'Corrige un fallo de seguridad en el aislamiento de carpetas entre dispositivos de confianza.',
     de_DE:
-      'Kopplungsdaten anzeigen, Dateien senden und den Sync-Status in StartOS prüfen. Vor dem Legacy-Update File Browser und Syncthing sichern.',
-    pl_PL:
-      'Paruj urządzenia, wysyłaj pliki i sprawdzaj stan synchronizacji w StartOS. Przed aktualizacją Legacy wykonaj kopie File Browser i Syncthing.',
+      'Behebt eine Sicherheitslücke bei der Ordnertrennung zwischen vertrauenswürdigen Geräten.',
+    pl_PL: 'Naprawia lukę w izolacji folderów między zaufanymi urządzeniami.',
     fr_FR:
-      'Associez un appareil, envoyez un fichier et consultez la synchronisation depuis StartOS. Sauvegardez File Browser et Syncthing avant la mise à jour de Legacy.',
+      'Corrige un problème de sécurité dans la séparation des dossiers entre appareils de confiance.',
   },
-  migrations: {},
+  migrations: {
+    down: IMPOSSIBLE,
+  },
 })
